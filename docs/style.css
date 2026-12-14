@@ -439,7 +439,10 @@ summary:focus-visible {
 }
 
 .canvas-header {
-  display: none;
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  background: var(--surface);
+  font-size: 0.72rem;
 }
 
 .command-guide {
@@ -458,9 +461,9 @@ summary:focus-visible {
 .canvas-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 14px;
+  gap: 4px 12px;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: inherit;
 }
 
 .canvas-viewport {

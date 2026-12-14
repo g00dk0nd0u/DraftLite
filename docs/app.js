@@ -65,6 +65,8 @@ const importLibraryInput = document.getElementById("importLibraryInput");
 const toolReadout = document.getElementById("toolReadout");
 const pointerReadout = document.getElementById("pointerReadout");
 const zoomReadout = document.getElementById("zoomReadout");
+const activeLayerReadout = document.getElementById("activeLayerReadout");
+const autosaveReadout = document.getElementById("autosaveReadout");
 const statusReadout = document.getElementById("statusReadout");
 const commandGuide = document.getElementById("commandGuide");
 const loadJsonInput = document.getElementById("loadJsonInput");
@@ -2886,7 +2888,9 @@ function clampNumber(value, min, max, fallback) {
 function saveToLocalStorage() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializableState()));
+    autosaveReadout.textContent = "Auto-save: Saved locally";
   } catch (error) {
+    autosaveReadout.textContent = "Auto-save failed";
     console.warn("Autosave failed.", error);
   }
 }
@@ -2950,6 +2954,8 @@ function syncToolButtons() {
     button.classList.toggle("is-active", tool === uiState.activeTool);
   });
   toolReadout.textContent = `Tool: ${capitalize(uiState.activeTool)}`;
+  const activeLayer = getLayerById(state.activeLayerId);
+  activeLayerReadout.textContent = `Layer: ${activeLayer ? activeLayer.name : "None"}`;
 }
 
 function syncAfterStateChange(autosave = true) {
@@ -10464,6 +10470,7 @@ function bindEvents() {
 function initializeView() {
   resizeCanvas();
   const restored = restoreFromLocalStorage();
+  autosaveReadout.textContent = restored ? "Auto-save: Restored locally" : "Auto-save: Ready";
   if (!restored) {
     state.view.panX = uiState.canvasRect.width / 2;
     state.view.panY = uiState.canvasRect.height / 2;
